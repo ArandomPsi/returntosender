@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://cau1c6enkrv64"]
+
+[ext_resource type="Script" uid="uid://bnsivqt14myvn" path="res://scripts/damagenumber.gd" id="1_07mkk"]
+[ext_resource type="FontFile" uid="uid://dg5oqr02k0vkp" path="res://assets/PixelMillennium-1oBZ.ttf" id="2_dx8hb"]
+
+[node name="damagenumber" type="Node2D"]
+script = ExtResource("1_07mkk")
+
+[node name="Label" type="Label" parent="."]
+texture_filter = 1
+offset_left = -79.0
+offset_top = -36.0
+offset_right = 78.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_dx8hb")
+theme_override_font_sizes/font_size = 32
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1

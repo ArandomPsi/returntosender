@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://cmagugo1dt6ek"]
+[gd_scene load_steps=26 format=3 uid="uid://cmagugo1dt6ek"]
 
 [ext_resource type="Texture2D" uid="uid://dyyofscx0dton" path="res://assets/godslayer.png" id="1_8afob"]
 [ext_resource type="Script" uid="uid://cjc648jo20bgh" path="res://scripts/player.gd" id="1_dovo2"]
@@ -112,6 +112,15 @@ expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dqkch"]
 bg_color = Color(0.92, 0.3128, 0.32292, 1)
+
+[sub_resource type="Gradient" id="Gradient_tuyoq"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fjrip"]
+gradient = SubResource("Gradient_tuyoq")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true
 
 [sub_resource type="Animation" id="Animation_qlg0r"]
 length = 0.001
@@ -408,12 +417,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect2" type="ColorRect" parent="hud"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ColorRect2" type="Sprite2D" parent="hud"]
+modulate = Color(0.65, 0.1625, 0.1625, 1)
+position = Vector2(576, 324)
+scale = Vector2(18, 10.125)
+texture = SubResource("GradientTexture2D_fjrip")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 limit_left = 0

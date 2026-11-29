@@ -33,7 +33,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	global.playerpos = position
 	attackcooldown -= 1
-	$hud/ColorRect2.color.a = flash
+	$hud/ColorRect2.modulate.a = flash
 	$hud/hp.value = hp
 	
 	flash = lerpf(flash,0.0,0.2)
@@ -176,6 +176,10 @@ func takedamage():
 			var b = preload("res://scenes/hitsound2.tscn").instantiate()
 			get_tree().current_scene.add_child(b)
 			iframes = 10
+			
+			var c = preload("res://scenes/hitstop.tscn").instantiate()
+			c.time = 0.15
+			add_child(c)
 		else:
 			
 			spawncircles()
@@ -194,9 +198,13 @@ func spawncircles():
 	add_child(b)
 	
 
-func addcombo():
+func addcombo(pos : Vector2):
 	hitcombo += 1
 	$hud/combometer.scale = Vector2(1,1) * 2
+	var b = preload("res://scenes/damagenumber.tscn").instantiate()
+	b.value = str(30 + global.player.hitcombo * 3)
+	get_tree().current_scene.add_child(b)
+	b.position = pos
 
 func challenge():
 	$AnimationPlayer.play("challenge")

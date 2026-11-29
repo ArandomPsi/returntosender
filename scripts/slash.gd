@@ -7,4 +7,4 @@ func _on_sprite_animation_finished() -> void:
 
 
 func fabababa():
-	get_parent().addcombo()
+	get_parent().addcombo(global_position)

@@ -1,0 +1,279 @@
+[gd_scene load_steps=28 format=3 uid="uid://d052ugo1c8ulq"]
+
+[ext_resource type="Texture2D" uid="uid://dkv7oh64jvdsb" path="res://assets/divinebg.svg" id="1_4bx60"]
+[ext_resource type="Script" uid="uid://b8eu2q5xgjc0j" path="res://scripts/intro.gd" id="1_wfs7u"]
+[ext_resource type="Shader" path="res://shaders/clouds.gdshader" id="2_i2l1n"]
+[ext_resource type="Texture2D" uid="uid://dyyofscx0dton" path="res://assets/godslayer.png" id="4_i2l1n"]
+[ext_resource type="Shader" uid="uid://debujla1b8pxc" path="res://shaders/burn.gdshader" id="5_es01l"]
+[ext_resource type="Texture2D" uid="uid://yu34iio2orjv" path="res://assets/Celestial-Slayer-11-26-2026.png" id="6_0naf5"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mm3c4"]
+frequency = 0.0138
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_71uog"]
+seamless = true
+noise = SubResource("FastNoiseLite_mm3c4")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_71uog"]
+frequency = 0.0046
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0oude"]
+seamless = true
+noise = SubResource("FastNoiseLite_71uog")
+
+[sub_resource type="Gradient" id="Gradient_1d4sh"]
+offsets = PackedFloat32Array(0.572192, 0.794118)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1d4sh"]
+gradient = SubResource("Gradient_1d4sh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rjny7"]
+shader = ExtResource("2_i2l1n")
+shader_parameter/pixelation = Vector2(128, 128)
+shader_parameter/cloud_noise1 = SubResource("NoiseTexture2D_71uog")
+shader_parameter/scroll_speed1 = Vector2(0.02, 0.007)
+shader_parameter/cloud_noise2 = SubResource("NoiseTexture2D_0oude")
+shader_parameter/scroll_speed2 = Vector2(-0.015, -0.004)
+shader_parameter/center_pos = Vector2(0.5, 0)
+shader_parameter/position_impact = 0.0
+shader_parameter/color_gardient = SubResource("GradientTexture1D_1d4sh")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_y7k2t"]
+frequency = 0.0138
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_632fj"]
+seamless = true
+noise = SubResource("FastNoiseLite_y7k2t")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0oude"]
+frequency = 0.0046
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rjny7"]
+seamless = true
+noise = SubResource("FastNoiseLite_0oude")
+
+[sub_resource type="Gradient" id="Gradient_632fj"]
+offsets = PackedFloat32Array(0.489305, 0.721925)
+colors = PackedColorArray(1, 0.761667, 0.45, 0, 0.68, 0.517933, 0.306, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_iabbl"]
+gradient = SubResource("Gradient_632fj")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iabbl"]
+shader = ExtResource("2_i2l1n")
+shader_parameter/pixelation = Vector2(128, 128)
+shader_parameter/cloud_noise1 = SubResource("NoiseTexture2D_632fj")
+shader_parameter/scroll_speed1 = Vector2(0.02, 0.007)
+shader_parameter/cloud_noise2 = SubResource("NoiseTexture2D_rjny7")
+shader_parameter/scroll_speed2 = Vector2(-0.015, -0.004)
+shader_parameter/center_pos = Vector2(0.5, 0)
+shader_parameter/position_impact = 0.73
+shader_parameter/color_gardient = SubResource("GradientTexture1D_iabbl")
+
+[sub_resource type="Environment" id="Environment_71uog"]
+background_mode = 3
+glow_enabled = true
+glow_levels/1 = 0.86
+glow_levels/7 = 1.32
+glow_intensity = 1.3
+glow_strength = 0.73
+glow_bloom = 0.29
+glow_blend_mode = 1
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bu1yb"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_t1qkj"]
+noise = SubResource("FastNoiseLite_bu1yb")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_272cy"]
+shader = ExtResource("5_es01l")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_t1qkj")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.11
+shader_parameter/burn_color = Color(0.68, 0, 0, 1)
+shader_parameter/a = 1.0
+
+[sub_resource type="Animation" id="Animation_es01l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(581, -60)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:material:shader_parameter/dissolve_value")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_wfs7u"]
+resource_name = "new_animation"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 3.7, 4.23333, 4.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.8, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 1.53333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(581, -60), Vector2(581, -60), Vector2(581, 698)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(4.93333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"changescene"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Label:material:shader_parameter/dissolve_value")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 4.13333, 4.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0naf5"]
+_data = {
+&"RESET": SubResource("Animation_es01l"),
+&"new_animation": SubResource("Animation_wfs7u")
+}
+
+[node name="intro" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wfs7u")
+
+[node name="bg" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="bg"]
+position = Vector2(607.75, 344)
+scale = Vector2(1.81837, 1.64069)
+texture = ExtResource("1_4bx60")
+
+[node name="ColorRect2" type="ColorRect" parent="bg"]
+material = SubResource("ShaderMaterial_rjny7")
+offset_left = -325.0
+offset_top = -60.0
+offset_right = 1464.0
+offset_bottom = 698.0
+
+[node name="ColorRect" type="ColorRect" parent="bg"]
+material = SubResource("ShaderMaterial_iabbl")
+offset_left = -71.0
+offset_top = -60.0
+offset_right = 1210.0
+offset_bottom = 698.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_71uog")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(581, -60)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_i2l1n")
+region_enabled = true
+region_rect = Rect2(44, 75, 8, 10)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Label" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_272cy")
+position = Vector2(576, 324)
+texture = ExtResource("6_0naf5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0naf5")
+}
+autoplay = "new_animation"
