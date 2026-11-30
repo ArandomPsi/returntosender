@@ -20,6 +20,7 @@ var camerashake : int = 0
 var hitcombo : int = 0
 
 var parryframes : int = 0
+var parries : int = 0
 var iframes : int = 0
 
 var flash : float = 0
@@ -170,7 +171,7 @@ func takedamage():
 		
 		if parryframes < 1: 
 			flash = 1
-			camerashake += 20
+			camerashake = 20
 			$parry.play()
 			hp -= 1
 			var b = preload("res://scenes/hitsound2.tscn").instantiate()
@@ -180,12 +181,22 @@ func takedamage():
 			var c = preload("res://scenes/hitstop.tscn").instantiate()
 			c.time = 0.15
 			add_child(c)
+			
+			var d = preload("res://scenes/hitfx.tscn").instantiate()
+			get_tree().current_scene.add_child(d)
+			d.position = position
+			d.modulate = Color(5,5,5)
 		else:
 			
 			spawncircles()
 			flash = 0.05
-			if randi_range(1,5) == 1:
+			
+			if parries > 3:
 				hp += 1
+				parries = 0
+			else:
+				parries += 1
+			
 			hp = clamp(hp,0,5)
 			parryframes = 2
 			attackcooldown = 0
