@@ -1,0 +1,911 @@
+[gd_scene load_steps=56 format=3 uid="uid://chh7bsiw0litw"]
+
+[ext_resource type="Texture2D" uid="uid://bsjpv32hq3j4b" path="res://assets/babafaba.png" id="1_8ho6b"]
+[ext_resource type="PackedScene" uid="uid://cmagugo1dt6ek" path="res://scenes/player.tscn" id="1_c13y7"]
+[ext_resource type="Script" uid="uid://bmcmtx05mmvks" path="res://scripts/tutorial.gd" id="1_ckvwl"]
+[ext_resource type="Texture2D" uid="uid://dkv7oh64jvdsb" path="res://assets/divinebg.svg" id="1_cq4me"]
+[ext_resource type="Shader" uid="uid://p7bfa3ndba30" path="res://shaders/clouds.gdshader" id="2_6yjpi"]
+[ext_resource type="Texture2D" uid="uid://dy1o52mlfxpxk" path="res://assets/babafabafa.png" id="2_ph3nu"]
+[ext_resource type="Texture2D" uid="uid://dri7milfqm7r5" path="res://assets/Flame.png" id="3_6yjpi"]
+[ext_resource type="FontFile" uid="uid://dg5oqr02k0vkp" path="res://assets/PixelMillennium-1oBZ.ttf" id="7_gbqnl"]
+[ext_resource type="Texture2D" uid="uid://b7aviw3wedsat" path="res://assets/impactframes/introimpactframes9.svg" id="9_vrdqu"]
+[ext_resource type="Texture2D" uid="uid://46xuia7vkarq" path="res://assets/impactframes/introimpactframes8.svg" id="10_cmspm"]
+[ext_resource type="Texture2D" uid="uid://cppf8eet6x1hu" path="res://assets/impactframes/introimpactframes7.svg" id="11_ikfo1"]
+[ext_resource type="Texture2D" uid="uid://bt5x7ugnhq5pa" path="res://assets/impactframes/introimpactframes6.svg" id="12_dwom6"]
+[ext_resource type="Texture2D" uid="uid://d4hnx18x5sksm" path="res://assets/impactframes/introimpactframes5.svg" id="13_bl2xa"]
+[ext_resource type="Texture2D" uid="uid://b56lilr4oeuhx" path="res://assets/impactframes/introimpactframes4.svg" id="14_15kfc"]
+[ext_resource type="Texture2D" uid="uid://db1a2ij031lpt" path="res://assets/impactframes/introimpactframes3.svg" id="15_7a100"]
+[ext_resource type="Texture2D" uid="uid://b70bwyremvkqb" path="res://assets/impactframes/introimpactframes2.svg" id="16_feaue"]
+[ext_resource type="Texture2D" uid="uid://bailnipkyw68b" path="res://assets/impactframes/introimpactframes1.svg" id="17_210s6"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gbqnl"]
+frequency = 0.0138
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_71uog"]
+seamless = true
+noise = SubResource("FastNoiseLite_gbqnl")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ckvwl"]
+frequency = 0.0046
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0oude"]
+seamless = true
+noise = SubResource("FastNoiseLite_ckvwl")
+
+[sub_resource type="Gradient" id="Gradient_nlqja"]
+offsets = PackedFloat32Array(0.572192, 0.794118)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1d4sh"]
+gradient = SubResource("Gradient_nlqja")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0epgs"]
+shader = ExtResource("2_6yjpi")
+shader_parameter/pixelation = Vector2(128, 128)
+shader_parameter/cloud_noise1 = SubResource("NoiseTexture2D_71uog")
+shader_parameter/scroll_speed1 = Vector2(0.02, 0.007)
+shader_parameter/cloud_noise2 = SubResource("NoiseTexture2D_0oude")
+shader_parameter/scroll_speed2 = Vector2(-0.015, -0.004)
+shader_parameter/center_pos = Vector2(0.5, 0)
+shader_parameter/position_impact = 0.0
+shader_parameter/color_gardient = SubResource("GradientTexture1D_1d4sh")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6yjpi"]
+frequency = 0.0138
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gbqnl"]
+seamless = true
+noise = SubResource("FastNoiseLite_6yjpi")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0epgs"]
+frequency = 0.0046
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_g2equ"]
+seamless = true
+noise = SubResource("FastNoiseLite_0epgs")
+
+[sub_resource type="Gradient" id="Gradient_tbcdj"]
+offsets = PackedFloat32Array(0.572192, 0.794118)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ej4tf"]
+gradient = SubResource("Gradient_tbcdj")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0hilk"]
+shader = ExtResource("2_6yjpi")
+shader_parameter/pixelation = Vector2(128, 128)
+shader_parameter/cloud_noise1 = SubResource("NoiseTexture2D_gbqnl")
+shader_parameter/scroll_speed1 = Vector2(0.02, 0.007)
+shader_parameter/cloud_noise2 = SubResource("NoiseTexture2D_g2equ")
+shader_parameter/scroll_speed2 = Vector2(-0.015, -0.004)
+shader_parameter/center_pos = Vector2(0.5, 0)
+shader_parameter/position_impact = 0.72
+shader_parameter/color_gardient = SubResource("GradientTexture1D_ej4tf")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gbqnl"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_ckvwl"]
+offsets = PackedFloat32Array(0, 0.497143, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nlqja"]
+gradient = SubResource("Gradient_ckvwl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0epgs"]
+particle_flag_disable_z = true
+angle_min = -1007.0
+angle_max = 285.0
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_max = 71.79
+gravity = Vector3(0, 0, 0)
+scale_min = 0.3
+scale_max = 0.8
+color = Color(1, 0.916667, 0, 1)
+color_ramp = SubResource("GradientTexture1D_nlqja")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cq4me"]
+frequency = 0.0138
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6yjpi"]
+seamless = true
+noise = SubResource("FastNoiseLite_cq4me")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nlqja"]
+frequency = 0.0046
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0epgs"]
+seamless = true
+noise = SubResource("FastNoiseLite_nlqja")
+
+[sub_resource type="Gradient" id="Gradient_g2equ"]
+offsets = PackedFloat32Array(0.489305, 0.71123)
+colors = PackedColorArray(1, 0.761667, 0.45, 0, 0.68, 0.517933, 0.306, 0.635294)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tbcdj"]
+gradient = SubResource("Gradient_g2equ")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ej4tf"]
+shader = ExtResource("2_6yjpi")
+shader_parameter/pixelation = Vector2(128, 128)
+shader_parameter/cloud_noise1 = SubResource("NoiseTexture2D_6yjpi")
+shader_parameter/scroll_speed1 = Vector2(0.02, 0.007)
+shader_parameter/cloud_noise2 = SubResource("NoiseTexture2D_0epgs")
+shader_parameter/scroll_speed2 = Vector2(-0.015, -0.004)
+shader_parameter/center_pos = Vector2(0.5, 0)
+shader_parameter/position_impact = 0.73
+shader_parameter/color_gardient = SubResource("GradientTexture1D_tbcdj")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwcxs"]
+size = Vector2(1186, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5qvs7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_vrdqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_cmspm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ikfo1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_dwom6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_bl2xa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_15kfc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_7a100")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_15kfc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_feaue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_210s6")
+}],
+"loop": false,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="Animation" id="Animation_ckvwl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hud/Panel/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Arrow Keys To Move"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hud/Panel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("hud/Panel/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("hud/impact:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("hud/impact:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+
+[sub_resource type="Animation" id="Animation_gbqnl"]
+resource_name = "basicsno1"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hud/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 1.6, 6.8, 7.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hud/Panel/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Arrow Keys To Move"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("hud/Panel/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.833333, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(7.9),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"conditionnumber1"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_nlqja"]
+resource_name = "basicsno2"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hud/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 1.6, 3.73333, 4.73333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hud/Panel/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Up Arrow to Jump"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("hud/Panel/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.833333, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(4.83333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"conditionnumber2"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_0epgs"]
+resource_name = "basicsno3"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hud/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 1.6, 6.8, 7.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hud/Panel/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Space to attack"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("hud/Panel/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.833333, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(7.93333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"conditionnumber3"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_g2equ"]
+resource_name = "basicsno4"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hud/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 1.6, 6.8, 7.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hud/Panel/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["You can attack in any direction"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("hud/Panel/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.833333, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(7.93333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"conditionnumber4"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_tbcdj"]
+resource_name = "basicsno5"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hud/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 1.6, 6.8, 7.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hud/Panel/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Attack at the perfect moment to parry
+"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("hud/Panel/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.833333, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(7.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"conditionnumber5"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ej4tf"]
+resource_name = "basicsno6"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hud/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 1.6, 6.8, 7.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hud/Panel/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Parrying 4 times in a row restores your vigor"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("hud/Panel/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.833333, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(7.83333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"conditionnumber65"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_0hilk"]
+resource_name = "basicsno7"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hud/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 1.6, 6.8, 7.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hud/Panel/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Attack downwards on an enemy to pogo"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("hud/Panel/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.833333, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(7.9),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"conditionnumber7"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_wr8iv"]
+resource_name = "basicsno8"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hud/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 1.6, 6.8, 7.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hud/Panel/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Your skill brings arrogance, Vesper"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("hud/Panel/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.833333, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(7.66667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"conditionnumber8"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_e13mp"]
+resource_name = "basicsno9"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hud/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 1.6, 6.8, 7.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hud/Panel/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["You cannot stand with us celestials with your narcassism and thus you shall be expelled."]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("hud/Panel/Label:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.833333, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(6.66667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"conditionnumber9"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("hud/impact:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0333333, 6.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("hud/impact:frame")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 6.4, 6.43333, 6.46667, 6.5, 6.53333, 6.56667, 6.6, 6.63333, 6.66667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nlqja"]
+_data = {
+&"RESET": SubResource("Animation_ckvwl"),
+&"basicsno1": SubResource("Animation_gbqnl"),
+&"basicsno2": SubResource("Animation_nlqja"),
+&"basicsno3": SubResource("Animation_0epgs"),
+&"basicsno4": SubResource("Animation_g2equ"),
+&"basicsno5": SubResource("Animation_tbcdj"),
+&"basicsno6": SubResource("Animation_ej4tf"),
+&"basicsno7": SubResource("Animation_0hilk"),
+&"basicsno8": SubResource("Animation_wr8iv"),
+&"basicsno9": SubResource("Animation_e13mp")
+}
+
+[node name="tutorial" type="Node2D"]
+script = ExtResource("1_ckvwl")
+
+[node name="bg" type="Node2D" parent="."]
+
+[node name="Sprite2D2" type="Sprite2D" parent="bg"]
+position = Vector2(607.75, 344)
+scale = Vector2(1.81837, 1.64069)
+texture = ExtResource("1_cq4me")
+
+[node name="ColorRect2" type="ColorRect" parent="bg"]
+material = SubResource("ShaderMaterial_0epgs")
+offset_left = -325.0
+offset_top = -60.0
+offset_right = 1464.0
+offset_bottom = 698.0
+
+[node name="ColorRect3" type="ColorRect" parent="bg"]
+z_index = 5
+material = SubResource("ShaderMaterial_0hilk")
+offset_left = -334.0
+offset_top = 754.0
+offset_right = 1455.0
+offset_bottom = 1512.0
+scale = Vector2(1, -1)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="bg"]
+material = SubResource("CanvasItemMaterial_gbqnl")
+position = Vector2(567, 336)
+texture = ExtResource("3_6yjpi")
+lifetime = 0.4
+process_material = SubResource("ParticleProcessMaterial_0epgs")
+
+[node name="Sprite2D" type="Sprite2D" parent="bg"]
+texture_filter = 1
+position = Vector2(572, 194)
+scale = Vector2(10, 10)
+texture = ExtResource("1_8ho6b")
+
+[node name="ground" type="Sprite2D" parent="bg"]
+texture_filter = 1
+position = Vector2(206, 585)
+scale = Vector2(5, 5)
+texture = ExtResource("2_ph3nu")
+
+[node name="ground2" type="Sprite2D" parent="bg"]
+texture_filter = 1
+position = Vector2(626, 585)
+scale = Vector2(5, 5)
+texture = ExtResource("2_ph3nu")
+
+[node name="ground3" type="Sprite2D" parent="bg"]
+texture_filter = 1
+position = Vector2(1046, 585)
+scale = Vector2(5, 5)
+texture = ExtResource("2_ph3nu")
+
+[node name="ground4" type="Sprite2D" parent="bg"]
+texture_filter = 1
+position = Vector2(1466, 585)
+scale = Vector2(5, 5)
+texture = ExtResource("2_ph3nu")
+
+[node name="ColorRect" type="ColorRect" parent="bg"]
+z_index = 5
+material = SubResource("ShaderMaterial_ej4tf")
+offset_left = -71.0
+offset_top = -15.0
+offset_right = 1210.0
+offset_bottom = 743.0
+
+[node name="player" parent="." instance=ExtResource("1_c13y7")]
+position = Vector2(586, 558)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(583, 0)
+shape = SubResource("RectangleShape2D_kwcxs")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(583, 623)
+shape = SubResource("RectangleShape2D_kwcxs")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-2, 284)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_kwcxs")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1153, 284)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_kwcxs")
+
+[node name="hud" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="hud"]
+offset_right = 464.0
+offset_bottom = 166.0
+
+[node name="Label" type="Label" parent="hud/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 39.0
+offset_right = -9.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_gbqnl")
+theme_override_font_sizes/font_size = 32
+text = "Arrow Keys To Move"
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="hud/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_gbqnl")
+theme_override_font_sizes/font_size = 32
+text = "???"
+
+[node name="impact" type="AnimatedSprite2D" parent="hud"]
+visible = false
+position = Vector2(587.25, 345)
+scale = Vector2(1.61837, 1.48729)
+sprite_frames = SubResource("SpriteFrames_5qvs7")
+frame = 9
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_nlqja")
+}
+autoplay = "basicsno1"

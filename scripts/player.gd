@@ -30,6 +30,8 @@ func _ready() -> void:
 	global.player = self
 	var tween = create_tween()
 	tween.tween_property($hud/ColorRect,"color:a",0.0,0.8).set_trans(Tween.TRANS_CUBIC)
+	$hud/ColorRect.visible = true
+	$hud/ColorRect2.visible = true
 
 func _process(delta: float) -> void:
 	global.playerpos = position

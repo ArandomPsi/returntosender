@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="returntosender"
-run/main_scene="uid://d052ugo1c8ulq"
+run/main_scene="uid://chh7bsiw0litw"
 config/features=PackedStringArray("4.4", "Forward Plus")
 run/max_fps=60
 config/icon="res://icon.svg"
