@@ -12,7 +12,7 @@ blend_mode = 1
 offsets = PackedFloat32Array(0, 0.177143, 0.56, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_d5ncd"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1lceh"]
 gradient = SubResource("Gradient_1lceh")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1lceh"]
@@ -25,7 +25,7 @@ gravity = Vector3(0, 0, 0)
 scale_min = 0.3
 scale_max = 0.3
 color = Color(1, 0.966667, 0, 1)
-color_ramp = SubResource("GradientTexture1D_d5ncd")
+color_ramp = SubResource("GradientTexture1D_1lceh")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d5ncd"]
 size = Vector2(74, 20)

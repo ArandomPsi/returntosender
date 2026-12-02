@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://csax5mwlwpcov" path="res://assets/mountainthingy.png" id="1_7g3wk"]
 [ext_resource type="PackedScene" uid="uid://cmagugo1dt6ek" path="res://scenes/player.tscn" id="1_kcicl"]
-[ext_resource type="Shader" path="res://shaders/tiler.gdshader" id="1_sw5db"]
+[ext_resource type="Shader" uid="uid://cyyetuy1b0ea5" path="res://shaders/tiler.gdshader" id="1_sw5db"]
 [ext_resource type="Texture2D" uid="uid://dwv4qaac1rhdi" path="res://shaders/star.png" id="2_jm8e2"]
-[ext_resource type="Shader" path="res://shaders/clouds.gdshader" id="2_sw5db"]
+[ext_resource type="Shader" uid="uid://p7bfa3ndba30" path="res://shaders/clouds.gdshader" id="2_sw5db"]
 [ext_resource type="PackedScene" uid="uid://f64skfhca8q1" path="res://scenes/boss3.tscn" id="2_y4sns"]
 [ext_resource type="Texture2D" uid="uid://dei0ai8jwh617" path="res://assets/tyrannyfloor.png" id="5_jm8e2"]
 

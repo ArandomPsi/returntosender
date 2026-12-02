@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var hp : int = 50
+var hp : int = 75
 
 var targetpos : Vector2 = Vector2(1152,648)/2
 
@@ -32,14 +32,14 @@ func _process(delta: float) -> void:
 	if hitstun >= 1:
 		hitstun -= 1
 	if not $AnimationPlayer.is_playing():
-		
-		if randi_range(1,5) == 1:
-			$AnimationPlayer.play("hyperbats")
-		else:
-			if randi_range(1,2) == 1:
-				$AnimationPlayer.play("combospinner")
-			else:
-				$AnimationPlayer.play("dash")
+		$AnimationPlayer.play("bulletspread")
+		#if randi_range(1,5) == 1:
+		#	$AnimationPlayer.play("hyperbats")
+		#else:
+		#	if randi_range(1,2) == 1:
+		#		$AnimationPlayer.play("combospinner")
+		#	else:
+		#		$AnimationPlayer.play("dash")
 	
 	if not nomove:
 		$pivot.look_at(targetpos)
@@ -186,3 +186,20 @@ func hyperbats():
 
 func smallshake():
 	global.player.camerashake = 5
+
+func bulletspread():
+	for b in range(randi_range(1, 3)):
+		var bigbullet = load("res://scenes/angelbulletthingy.tscn").instantiate()
+		get_parent().add_child(bigbullet)
+		bigbullet.position = position
+		bigbullet.scale *= 2
+		bigbullet.look_at(global.playerpos)
+		await get_tree().create_timer(bigbullet.time - 0.01).timeout
+		for i in range(6):
+			var minibullet = preload("res://scenes/angelbulletthingy.tscn").instantiate()
+			minibullet.time = 10.0
+			get_parent().add_child(minibullet)
+			minibullet.position = bigbullet.position
+			minibullet.rotation_degrees = (bigbullet.rotation_degrees - (360.0 / 6.0)) + i * (120.0/6.0)
+			minibullet.speed = 450.0
+			

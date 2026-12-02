@@ -1,10 +1,10 @@
-[gd_scene load_steps=28 format=3 uid="uid://d052ugo1c8ulq"]
+[gd_scene load_steps=28 format=3 uid="uid://8cdqvb5xkdao"]
 
 [ext_resource type="Texture2D" uid="uid://dkv7oh64jvdsb" path="res://assets/divinebg.svg" id="1_4bx60"]
-[ext_resource type="Script" uid="uid://b8eu2q5xgjc0j" path="res://scripts/intro.gd" id="1_wfs7u"]
-[ext_resource type="Shader" path="res://shaders/clouds.gdshader" id="2_i2l1n"]
+[ext_resource type="Script" path="res://scripts/intro.gd" id="1_wfs7u"]
+[ext_resource type="Shader" uid="uid://p7bfa3ndba30" path="res://shaders/clouds.gdshader" id="2_i2l1n"]
 [ext_resource type="Texture2D" uid="uid://dyyofscx0dton" path="res://assets/godslayer.png" id="4_i2l1n"]
-[ext_resource type="Shader" uid="uid://debujla1b8pxc" path="res://shaders/burn.gdshader" id="5_es01l"]
+[ext_resource type="Shader" path="res://shaders/burn.gdshader" id="5_es01l"]
 [ext_resource type="Texture2D" uid="uid://yu34iio2orjv" path="res://assets/Celestial-Slayer-11-26-2026.png" id="6_0naf5"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_mm3c4"]

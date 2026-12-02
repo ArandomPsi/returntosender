@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://7j236rvgk55j"]
+
+[ext_resource type="Script" uid="uid://cjn7dmkw0uvvs" path="res://scripts/bulletbasicprettymuch.gd" id="1_efpr7"]
+[ext_resource type="Texture2D" uid="uid://dq4i0us8pxp14" path="res://assets/bosses.png" id="2_0jfou"]
+[ext_resource type="PackedScene" uid="uid://bdviunspcrpsd" path="res://scenes/fabababa.tscn" id="3_08ts1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o711h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efpr7"]
+size = Vector2(39, 26)
+
+[node name="minithingy" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_efpr7")
+
+[node name="sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(5, 5)
+texture = ExtResource("2_0jfou")
+region_enabled = true
+region_rect = Rect2(171, 45, 8, 5)
+
+[node name="fabababa" parent="." instance=ExtResource("3_08ts1")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fabababa"]
+position = Vector2(5, 0)
+shape = SubResource("CircleShape2D_o711h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_efpr7")

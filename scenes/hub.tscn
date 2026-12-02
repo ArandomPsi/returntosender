@@ -403,6 +403,65 @@ modulate = Color(2, 2, 2, 1)
 position = Vector2(19, 10.6)
 texture = ExtResource("9_2hkft")
 
+[node name="pillar4" type="Sprite2D" parent="." node_paths=PackedStringArray("fade")]
+texture_filter = 1
+position = Vector2(965, 599)
+scale = Vector2(5, 5)
+texture = ExtResource("5_bfqb0")
+region_enabled = true
+region_rect = Rect2(138, 109, 12, 6)
+script = ExtResource("7_3wyi3")
+scene = "res://scenes/angeldomain.tscn"
+fade = NodePath("../ColorRect")
+
+[node name="Sprite2D" type="Sprite2D" parent="pillar4"]
+texture_filter = 1
+position = Vector2(0.2, -7.2)
+texture = ExtResource("5_bfqb0")
+region_enabled = true
+region_rect = Rect2(107, 184, 10, 11)
+
+[node name="Sprite2D2" type="Sprite2D" parent="pillar4"]
+show_behind_parent = true
+position = Vector2(-7.2, -7.8)
+rotation = 0.230174
+texture = ExtResource("5_bfqb0")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(138, 186, 12, 9)
+
+[node name="Sprite2D3" type="Sprite2D" parent="pillar4"]
+show_behind_parent = true
+position = Vector2(6.6, -7.8)
+rotation = -0.226893
+texture = ExtResource("5_bfqb0")
+region_enabled = true
+region_rect = Rect2(138, 186, 12, 9)
+
+[node name="Area2D" type="Area2D" parent="pillar4"]
+scale = Vector2(0.2, 0.2)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pillar4/Area2D"]
+shape = SubResource("CircleShape2D_hlsmc")
+
+[node name="Label" type="Label" parent="pillar4"]
+offset_left = -19.0
+offset_top = -34.0
+offset_right = 21.0
+offset_bottom = -22.0
+theme_override_fonts/font = ExtResource("8_441x5")
+theme_override_font_sizes/font_size = 8
+text = "Challenge"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="pillar4/Label"]
+modulate = Color(2, 2, 2, 1)
+position = Vector2(19, 10.6)
+texture = ExtResource("9_2hkft")
+
 [node name="ColorRect" type="ColorRect" parent="."]
 z_index = 5
 offset_left = -53.0
