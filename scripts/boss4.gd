@@ -188,6 +188,9 @@ func smallshake():
 	global.player.camerashake = 5
 
 func bulletspread():
+	var tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(self, "global_position:y", randf_range(116.0, 158.0), 0.8)
+	await tween.finished
 	for b in range(randi_range(1, 3)):
 		var bigbullet = load("res://scenes/angelbulletthingy.tscn").instantiate()
 		get_parent().add_child(bigbullet)
@@ -202,4 +205,4 @@ func bulletspread():
 			minibullet.position = bigbullet.position
 			minibullet.rotation_degrees = (bigbullet.rotation_degrees - (360.0 / 6.0)) + i * (120.0/6.0)
 			minibullet.speed = 450.0
-			
+		await get_tree().create_timer(0.5).timeout

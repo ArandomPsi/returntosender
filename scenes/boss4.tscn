@@ -21,39 +21,13 @@
 [ext_resource type="AudioStream" uid="uid://bkmqfps17i0us" path="res://assets/hero_super_dash_ready.wav" id="17_1h36d"]
 [ext_resource type="AudioStream" uid="uid://cfr88fps03tjq" path="res://assets/Hypercharge Sound Effect.mp3" id="18_h2k4r"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ikaye"]
-blend_mode = 1
-
-[sub_resource type="Gradient" id="Gradient_1nfaw"]
-offsets = PackedFloat32Array(0, 0.177143, 0.56, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_d5ncd"]
-gradient = SubResource("Gradient_1nfaw")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f37ic"]
-particle_flag_disable_z = true
-emission_shape = 6
-emission_ring_axis = Vector3(0, 0, 1)
-emission_ring_height = 0.0
-emission_ring_radius = 101.0
-emission_ring_inner_radius = 1.77
-emission_ring_cone_angle = 90.0
-angle_min = -720.0
-angle_max = 720.0
-gravity = Vector3(0, 0, 0)
-scale_min = 0.3
-scale_max = 0.3
-color = Color(1, 0.966667, 0, 1)
-color_ramp = SubResource("GradientTexture1D_d5ncd")
-
 [sub_resource type="Curve" id="Curve_xhjvg"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.994094, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_u8nmc"]
-offsets = PackedFloat32Array(0, 0.897674)
-colors = PackedColorArray(0, 0.68, 0.396667, 1, 0, 0.68, 0.396667, 0)
+offsets = PackedFloat32Array(0.0228311, 0.897674)
+colors = PackedColorArray(1, 0.945098, 0.909804, 1, 0, 0.68, 0.396667, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lm80i"]
 size = Vector2(30, 35)
@@ -117,6 +91,35 @@ scale_max = 0.08
 scale_curve = SubResource("CurveTexture_jn0fd")
 color = Color(0.75, 0, 1, 1)
 color_ramp = SubResource("GradientTexture1D_rghjg")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ikaye"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_1nfaw"]
+offsets = PackedFloat32Array(0, 0.52514, 0.997207, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_d5ncd"]
+gradient = SubResource("Gradient_1nfaw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f37ic"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 218.32
+emission_ring_inner_radius = 241.99
+emission_ring_cone_angle = 90.0
+angle_min = -720.0
+angle_max = 720.0
+orbit_velocity_min = -0.8
+orbit_velocity_max = -0.8
+radial_velocity_min = -613.07
+radial_velocity_max = -613.07
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+color = Color(1, 0.966667, 0, 1)
+color_ramp = SubResource("GradientTexture1D_d5ncd")
 
 [sub_resource type="Animation" id="Animation_6wt1p"]
 length = 0.001
@@ -302,74 +305,26 @@ tracks/14/keys = {
 tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("charge:process_material:emission_ring_radius")
+tracks/15/path = NodePath("charge:emitting")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [101.0]
-}
-tracks/16/type = "value"
-tracks/16/imported = false
-tracks/16/enabled = true
-tracks/16/path = NodePath("charge:emitting")
-tracks/16/interp = 1
-tracks/16/loop_wrap = true
-tracks/16/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
-}
-tracks/17/type = "value"
-tracks/17/imported = false
-tracks/17/enabled = true
-tracks/17/path = NodePath("charge:process_material:color")
-tracks/17/interp = 1
-tracks/17/loop_wrap = true
-tracks/17/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 0.966667, 0, 1)]
-}
-tracks/18/type = "value"
-tracks/18/imported = false
-tracks/18/enabled = true
-tracks/18/path = NodePath("charge:speed_scale")
-tracks/18/interp = 1
-tracks/18/loop_wrap = true
-tracks/18/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
 }
 
 [sub_resource type="Animation" id="Animation_ryk2m"]
 resource_name = "bulletspread"
-length = 2.0
-tracks/0/type = "value"
+length = 4.0
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("charge:process_material:emission_ring_radius")
+tracks/0/path = NodePath(".")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.93, 1.6, 1.91),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [101.0, 0.0, 0.0, 430.17]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0, 1.56667, 1.9),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
@@ -383,41 +338,17 @@ tracks/1/keys = {
 "method": &"togglemovement"
 }]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("charge:emitting")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 2),
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("charge:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.26667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("charge:process_material:color")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 1.6, 1.9),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 0.966667, 0, 1), Color(1, 0.966667, 0, 1), Color(1, 0.968627, 0, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("charge:speed_scale")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 1.61, 1.93),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [1.0, 1.0, 64.0]
 }
 
 [sub_resource type="Animation" id="Animation_qkqg0"]
@@ -1076,15 +1007,6 @@ collision_layer = 4
 script = ExtResource("1_mexv5")
 metadata/_edit_horizontal_guides_ = [-69.0]
 
-[node name="charge" type="GPUParticles2D" parent="."]
-material = SubResource("CanvasItemMaterial_ikaye")
-scale = Vector2(0.519996, 0.599999)
-amount = 45
-texture = ExtResource("2_1s43r")
-lifetime = 0.3
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_f37ic")
-
 [node name="trail" type="Line2D" parent="."]
 width = 20.0
 width_curve = SubResource("Curve_xhjvg")
@@ -1173,6 +1095,16 @@ texture = ExtResource("4_ikaye")
 lifetime = 0.4
 process_material = SubResource("ParticleProcessMaterial_8p348")
 
+[node name="charge" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_ikaye")
+scale = Vector2(0.5, 0.5)
+amount = 45
+texture = ExtResource("2_1s43r")
+lifetime = 0.3
+fixed_fps = 60
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_f37ic")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_qrnk6")
@@ -1223,7 +1155,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_outline_size = 16
 theme_override_fonts/font = ExtResource("5_1nfaw")
 theme_override_font_sizes/font_size = 24
-text = "-Lusterless Radience-"
+text = "-Omniscient Stargazer-"
 horizontal_alignment = 1
 vertical_alignment = 1
 

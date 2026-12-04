@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-var speed : float = 450.0
-var time : float = 0.7
+var speed : float = 350.0
+var time : float = 0.4
 
 func _ready() -> void:
 	await get_tree().create_timer(time).timeout
