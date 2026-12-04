@@ -1,4 +1,4 @@
-[gd_scene load_steps=67 format=3 uid="uid://du2r85kh88nct"]
+[gd_scene load_steps=69 format=3 uid="uid://du2r85kh88nct"]
 
 [ext_resource type="Script" uid="uid://bm6np26x47d26" path="res://scripts/boss4.gd" id="1_mexv5"]
 [ext_resource type="Texture2D" uid="uid://dri7milfqm7r5" path="res://assets/Flame.png" id="2_1s43r"]
@@ -27,7 +27,7 @@ point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_u8nmc"]
 offsets = PackedFloat32Array(0.0228311, 0.897674)
-colors = PackedColorArray(1, 0.945098, 0.909804, 1, 0, 0.68, 0.396667, 0)
+colors = PackedColorArray(1, 0.945098, 0.909804, 1, 1, 0.945098, 0.909804, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lm80i"]
 size = Vector2(30, 35)
@@ -312,7 +312,7 @@ tracks/15/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_ryk2m"]
@@ -885,6 +885,42 @@ tracks/0/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_1s43r"]
+resource_name = "triplehomer"
+length = 4.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"triplehomer"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ikaye"]
+resource_name = "triplegrab"
+length = 5.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"triplegrab"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qrnk6"]
 _data = {
 &"RESET": SubResource("Animation_6wt1p"),
@@ -898,7 +934,9 @@ _data = {
 &"intro": SubResource("Animation_qrnk6"),
 &"lightbeam": SubResource("Animation_2ng8k"),
 &"scythemelee": SubResource("Animation_qiwaa"),
-&"scythetoss": SubResource("Animation_vwre8")
+&"scythetoss": SubResource("Animation_vwre8"),
+&"triplegrab": SubResource("Animation_ikaye"),
+&"triplehomer": SubResource("Animation_1s43r")
 }
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ng8k"]
@@ -1098,6 +1136,7 @@ process_material = SubResource("ParticleProcessMaterial_8p348")
 [node name="charge" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_ikaye")
 scale = Vector2(0.5, 0.5)
+emitting = false
 amount = 45
 texture = ExtResource("2_1s43r")
 lifetime = 0.3

@@ -32,14 +32,14 @@ func _process(delta: float) -> void:
 	if hitstun >= 1:
 		hitstun -= 1
 	if not $AnimationPlayer.is_playing():
-		$AnimationPlayer.play("bulletspread")
+		$AnimationPlayer.play("triplegrab")
 		#if randi_range(1,5) == 1:
-		#	$AnimationPlayer.play("hyperbats")
+		#	$AnimationPlayer.play("triplehomer")
 		#else:
 		#	if randi_range(1,2) == 1:
-		#		$AnimationPlayer.play("combospinner")
+		#		$AnimationPlayer.play("bulletspread")
 		#	else:
-		#		$AnimationPlayer.play("dash")
+		#		$AnimationPlayer.play("triplehomer")
 	
 	if not nomove:
 		$pivot.look_at(targetpos)
@@ -206,3 +206,17 @@ func bulletspread():
 			minibullet.rotation_degrees = (bigbullet.rotation_degrees - (360.0 / 6.0)) + i * (120.0/6.0)
 			minibullet.speed = 450.0
 		await get_tree().create_timer(0.5).timeout
+
+func triplehomer():
+	for i in range(3):
+		var homing = load("res://scenes/angelhomingmissile.tscn").instantiate()
+		get_parent().add_child(homing)
+		homing.position = position
+		homing.rotation_degrees = (i + 1) * (120 / 3.0)
+
+func triplegrab():
+	for i in range(3):
+		var pull = load("res://scenes/pullinghand.tscn").instantiate()
+		get_parent().add_child(pull)
+		pull.position = position
+		pull.rotation_degrees = (i + 1) * (120 / 3.0)
