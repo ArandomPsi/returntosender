@@ -1,13 +1,14 @@
-[gd_scene load_steps=56 format=3 uid="uid://chh7bsiw0litw"]
+[gd_scene load_steps=57 format=3 uid="uid://chh7bsiw0litw"]
 
 [ext_resource type="Texture2D" uid="uid://bsjpv32hq3j4b" path="res://assets/babafaba.png" id="1_8ho6b"]
 [ext_resource type="PackedScene" uid="uid://cmagugo1dt6ek" path="res://scenes/player.tscn" id="1_c13y7"]
-[ext_resource type="Script" uid="uid://bmcmtx05mmvks" path="res://scripts/tutorial.gd" id="1_ckvwl"]
+[ext_resource type="Script" path="res://scripts/tutorial.gd" id="1_ckvwl"]
 [ext_resource type="Texture2D" uid="uid://dkv7oh64jvdsb" path="res://assets/divinebg.svg" id="1_cq4me"]
 [ext_resource type="Shader" uid="uid://p7bfa3ndba30" path="res://shaders/clouds.gdshader" id="2_6yjpi"]
 [ext_resource type="Texture2D" uid="uid://dy1o52mlfxpxk" path="res://assets/babafabafa.png" id="2_ph3nu"]
 [ext_resource type="Texture2D" uid="uid://dri7milfqm7r5" path="res://assets/Flame.png" id="3_6yjpi"]
 [ext_resource type="FontFile" uid="uid://dg5oqr02k0vkp" path="res://assets/PixelMillennium-1oBZ.ttf" id="7_gbqnl"]
+[ext_resource type="Texture2D" uid="uid://hdeqh1vs0h36" path="res://assets/Grim_UI.png" id="8_cmspm"]
 [ext_resource type="Texture2D" uid="uid://b7aviw3wedsat" path="res://assets/impactframes/introimpactframes9.svg" id="9_vrdqu"]
 [ext_resource type="Texture2D" uid="uid://46xuia7vkarq" path="res://assets/impactframes/introimpactframes8.svg" id="10_cmspm"]
 [ext_resource type="Texture2D" uid="uid://cppf8eet6x1hu" path="res://assets/impactframes/introimpactframes7.svg" id="11_ikfo1"]
@@ -862,23 +863,28 @@ shape = SubResource("RectangleShape2D_kwcxs")
 
 [node name="hud" type="CanvasLayer" parent="."]
 
-[node name="Panel" type="Panel" parent="hud"]
-offset_right = 464.0
-offset_bottom = 166.0
+[node name="Panel" type="NinePatchRect" parent="hud"]
+texture_filter = 1
+offset_left = -1.0
+offset_top = 2.0
+offset_right = 491.0
+offset_bottom = 245.0
+texture = ExtResource("8_cmspm")
+region_rect = Rect2(108, 1244, 56, 56)
 
 [node name="Label" type="Label" parent="hud/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 9.0
-offset_top = 39.0
-offset_right = -9.0
-offset_bottom = -19.0
+offset_left = 62.0
+offset_top = 72.0
+offset_right = -59.0
+offset_bottom = -38.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("7_gbqnl")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 27
 text = "Arrow Keys To Move"
 autowrap_mode = 3
 
@@ -887,10 +893,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 9.0
-offset_top = 9.0
-offset_right = -9.0
-offset_bottom = -49.0
+offset_left = 60.0
+offset_top = 35.0
+offset_right = -61.0
+offset_bottom = -39.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("7_gbqnl")
