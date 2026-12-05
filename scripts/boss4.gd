@@ -32,8 +32,8 @@ func _process(delta: float) -> void:
 	if hitstun >= 1:
 		hitstun -= 1
 	if not $AnimationPlayer.is_playing():
-		$AnimationPlayer.play("triplegrab")
-	"""
+		
+		
 		if global.player.hitcombo > 3 and randi_range(1,4) == 1:
 			$AnimationPlayer.play("teleport")
 		else:
@@ -44,7 +44,7 @@ func _process(delta: float) -> void:
 					$AnimationPlayer.play("bulletspread")
 				else:
 					$AnimationPlayer.play("triplehomer")
-	"""
+	
 	if not nomove:
 		$pivot.look_at(targetpos)
 		
@@ -225,16 +225,14 @@ func triplegrab():
 		var pull = load("res://scenes/pullinghand.tscn").instantiate()
 		get_parent().add_child(pull)
 		pull.rotation_degrees = (i + 1) * (120 / 3.0) + rad_to_deg(global_position.direction_to(global.playerpos).angle()) - 80.0
-		pull.position = position + Vector2.from_angle(pull.rotation) * 100.0
+		pull.position = position + Vector2.from_angle(pull.rotation) * 10.0
 		pull.position.x += 50.0
 		pull.boss = self
+		pull.stay = false
 		hands.append(pull)
 		pull.charge.emitting = true
-		await get_tree().create_timer(0.2).timeout
-		pull.fade_in()
-	await get_tree().create_timer(0.4).timeout
-	for pull in hands:
-		pull.stay = false
+		
+	
 
 func teleport():
 	await fade_tween(true)

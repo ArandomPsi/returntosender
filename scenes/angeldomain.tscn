@@ -1,10 +1,27 @@
-[gd_scene load_steps=22 format=3 uid="uid://cmktwqp3yihu2"]
+[gd_scene load_steps=25 format=3 uid="uid://cmktwqp3yihu2"]
 
 [ext_resource type="Texture2D" uid="uid://dkv7oh64jvdsb" path="res://assets/divinebg.svg" id="1_logje"]
 [ext_resource type="Shader" uid="uid://p7bfa3ndba30" path="res://shaders/clouds.gdshader" id="2_uhof8"]
+[ext_resource type="Shader" path="res://shaders/tiler.gdshader" id="2_y3qvj"]
+[ext_resource type="Texture2D" uid="uid://dwv4qaac1rhdi" path="res://shaders/star.png" id="3_l1gwe"]
 [ext_resource type="Texture2D" uid="uid://n0trtnv5w672" path="res://assets/grounds.png" id="3_y3qvj"]
 [ext_resource type="PackedScene" uid="uid://cmagugo1dt6ek" path="res://scenes/player.tscn" id="4_l1gwe"]
 [ext_resource type="PackedScene" uid="uid://du2r85kh88nct" path="res://scenes/boss4.tscn" id="5_logje"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3oqb"]
+shader = ExtResource("2_y3qvj")
+shader_parameter/g_random_seed = 0.0
+shader_parameter/g_grid_size = Vector2(16, 9)
+shader_parameter/g_cell_offset = Vector2(0, 0)
+shader_parameter/g_speed = Vector2(5, 0)
+shader_parameter/g_draw_size_min = 0.1
+shader_parameter/g_draw_size_max = 0.079
+shader_parameter/tex_draw = ExtResource("3_l1gwe")
+shader_parameter/g_color_a = Color(0, 1, 0.966667, 0)
+shader_parameter/g_color_b = Color(0.52, 0.704, 1, 1)
+shader_parameter/g_rot_global_speed = 1.0
+shader_parameter/g_rot_min_speed = 0.0
+shader_parameter/g_rot_max_speed = 0.0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_mm3c4"]
 frequency = 0.0138
@@ -92,6 +109,11 @@ modulate = Color(0.29219, 0.29219, 0.29219, 1)
 position = Vector2(607.75, 344)
 scale = Vector2(1.81837, 1.64069)
 texture = ExtResource("1_logje")
+
+[node name="ColorRect3" type="ColorRect" parent="bg"]
+material = SubResource("ShaderMaterial_r3oqb")
+offset_right = 1179.0
+offset_bottom = 650.0
 
 [node name="ColorRect2" type="ColorRect" parent="bg"]
 material = SubResource("ShaderMaterial_rjny7")

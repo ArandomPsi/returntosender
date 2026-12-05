@@ -416,14 +416,14 @@ fade = NodePath("../ColorRect")
 
 [node name="Sprite2D" type="Sprite2D" parent="pillar4"]
 texture_filter = 1
-position = Vector2(0.2, -7.2)
+position = Vector2(0.2, -7)
 texture = ExtResource("5_bfqb0")
 region_enabled = true
-region_rect = Rect2(107, 184, 10, 11)
+region_rect = Rect2(172, 187, 7, 8)
 
 [node name="Sprite2D2" type="Sprite2D" parent="pillar4"]
 show_behind_parent = true
-position = Vector2(-7.2, -7.8)
+position = Vector2(-5.8, -9.2)
 rotation = 0.230174
 texture = ExtResource("5_bfqb0")
 flip_h = true
@@ -432,11 +432,37 @@ region_rect = Rect2(138, 186, 12, 9)
 
 [node name="Sprite2D3" type="Sprite2D" parent="pillar4"]
 show_behind_parent = true
-position = Vector2(6.6, -7.8)
+position = Vector2(6, -9.2)
 rotation = -0.226893
 texture = ExtResource("5_bfqb0")
 region_enabled = true
 region_rect = Rect2(138, 186, 12, 9)
+
+[node name="Sprite2D4" type="Sprite2D" parent="pillar4"]
+show_behind_parent = true
+position = Vector2(-4, -4.6)
+rotation = -0.261799
+texture = ExtResource("5_bfqb0")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(180, 166, 7, 4)
+
+[node name="Sprite2D6" type="Sprite2D" parent="pillar4"]
+show_behind_parent = true
+position = Vector2(-4, -4.6)
+rotation = -0.261799
+texture = ExtResource("5_bfqb0")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(180, 166, 7, 4)
+
+[node name="Sprite2D5" type="Sprite2D" parent="pillar4"]
+show_behind_parent = true
+position = Vector2(5, -4.2)
+rotation = 0.261799
+texture = ExtResource("5_bfqb0")
+region_enabled = true
+region_rect = Rect2(181, 166, 6, 4)
 
 [node name="Area2D" type="Area2D" parent="pillar4"]
 scale = Vector2(0.2, 0.2)

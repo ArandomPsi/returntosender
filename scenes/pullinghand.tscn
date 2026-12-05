@@ -1,10 +1,9 @@
-[gd_scene load_steps=16 format=3 uid="uid://blynojd3tyl7r"]
+[gd_scene load_steps=15 format=3 uid="uid://blynojd3tyl7r"]
 
 [ext_resource type="Script" uid="uid://dt7a6u7vb7lc1" path="res://scripts/pullinghand.gd" id="1_ffvx3"]
 [ext_resource type="Texture2D" uid="uid://dq4i0us8pxp14" path="res://assets/bosses.png" id="2_f8mxx"]
 [ext_resource type="Shader" uid="uid://ceb6ebhgjrgn3" path="res://shaders/squiggle.gdshader" id="2_jgomw"]
 [ext_resource type="PackedScene" uid="uid://bdviunspcrpsd" path="res://scenes/fabababa.tscn" id="4_04v0c"]
-[ext_resource type="Texture2D" uid="uid://dri7milfqm7r5" path="res://assets/Flame.png" id="5_jgomw"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_wxo4u"]
 metadata/_preview_in_3d_space_ = true
@@ -33,7 +32,7 @@ radius = 24.4182
 blend_mode = 1
 
 [sub_resource type="Gradient" id="Gradient_2j2no"]
-offsets = PackedFloat32Array(0, 0.293296, 0.997207, 1)
+offsets = PackedFloat32Array(0, 0.325714, 0.608571, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_d5ncd"]
@@ -41,21 +40,16 @@ gradient = SubResource("Gradient_2j2no")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_orrpb"]
 particle_flag_disable_z = true
-emission_shape = 6
-emission_ring_axis = Vector3(0, 0, 1)
-emission_ring_height = 0.0
-emission_ring_radius = 345.98
-emission_ring_inner_radius = 378.72
-emission_ring_cone_angle = 90.0
 angle_min = -720.0
 angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 1500.0
+initial_velocity_max = 1500.0
 orbit_velocity_min = -0.8
 orbit_velocity_max = -0.8
-radial_velocity_min = -613.07
-radial_velocity_max = -613.07
 gravity = Vector3(0, 0, 0)
-scale_min = 0.5
-scale_max = 0.8
+scale_min = 20.0
+scale_max = 20.0
 color = Color(0.956863, 0.933333, 0.490196, 1)
 color_ramp = SubResource("GradientTexture1D_d5ncd")
 
@@ -97,11 +91,9 @@ shape = SubResource("CircleShape2D_jgomw")
 material = SubResource("CanvasItemMaterial_wxo4u")
 scale = Vector2(0.5, 0.5)
 emitting = false
-amount = 100
-texture = ExtResource("5_jgomw")
-lifetime = 0.6
+lifetime = 0.2
 one_shot = true
-speed_scale = 3.0
+explosiveness = 1.0
 fixed_fps = 60
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_orrpb")

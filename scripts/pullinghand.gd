@@ -12,7 +12,7 @@ var reflected = false
 
 
 func _process(delta: float) -> void:
-	sprite.scale.x = speed * 0.015
+	sprite.scale.x = speed * 0.005 + 5
 	if stay: return
 	if not pull:
 		global_position += transform.x * speed * delta

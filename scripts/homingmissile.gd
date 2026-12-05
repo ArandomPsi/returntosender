@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var speed : float = 250.0
+var speed : float = 500.0
 var time : float = 5.0
 var homing : bool = false
 var rotspeed = 2.25
@@ -16,7 +16,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	position += transform.x * speed * delta
 	if homing:
-		rotation = rotate_toward(rotation, global_position.direction_to(global.playerpos).angle(), rotspeed * delta)
+		var v = (global.playerpos  - position).angle()
+		rotation = lerp_angle(rotation,v,0.1)
 
 func reflect():
 	rotation += PI
