@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://blynojd3tyl7r"]
+[gd_scene load_steps=12 format=3 uid="uid://blynojd3tyl7r"]
 
 [ext_resource type="Script" uid="uid://dt7a6u7vb7lc1" path="res://scripts/pullinghand.gd" id="1_ffvx3"]
 [ext_resource type="Texture2D" uid="uid://dq4i0us8pxp14" path="res://assets/bosses.png" id="2_f8mxx"]
-[ext_resource type="Script" uid="uid://cxsam56lmipfw" path="res://scripts/trail.gd" id="3_f8mxx"]
+[ext_resource type="PackedScene" uid="uid://bdviunspcrpsd" path="res://scenes/fabababa.tscn" id="4_04v0c"]
+[ext_resource type="Texture2D" uid="uid://dri7milfqm7r5" path="res://assets/Flame.png" id="5_jgomw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_04v0c"]
 radius = 38.3275
@@ -10,13 +11,38 @@ radius = 38.3275
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jgomw"]
 size = Vector2(143, 28)
 
-[sub_resource type="Curve" id="Curve_04v0c"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.994094, 0), 0.0, 0.0, 0, 0]
-point_count = 2
+[sub_resource type="CircleShape2D" id="CircleShape2D_jgomw"]
+radius = 38.0526
 
-[sub_resource type="Gradient" id="Gradient_jgomw"]
-offsets = PackedFloat32Array(0.0228311, 0.897674)
-colors = PackedColorArray(1, 0.945098, 0.909804, 1, 1, 0.945098, 0.909804, 0)
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wxo4u"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_2j2no"]
+offsets = PackedFloat32Array(0, 0.293296, 0.997207, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_d5ncd"]
+gradient = SubResource("Gradient_2j2no")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_orrpb"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 345.98
+emission_ring_inner_radius = 378.72
+emission_ring_cone_angle = 90.0
+angle_min = -720.0
+angle_max = 720.0
+orbit_velocity_min = -0.8
+orbit_velocity_max = -0.8
+radial_velocity_min = -613.07
+radial_velocity_max = -613.07
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.8
+color = Color(0.0156863, 0.52549, 0.317647, 1)
+color_ramp = SubResource("GradientTexture1D_d5ncd")
 
 [node name="pullinghand" type="CharacterBody2D"]
 collision_layer = 8
@@ -24,6 +50,7 @@ collision_mask = 0
 script = ExtResource("1_ffvx3")
 
 [node name="sprite" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
 texture_filter = 1
 rotation = 1.5708
 scale = Vector2(10, 10)
@@ -46,11 +73,23 @@ shape = SubResource("RectangleShape2D_jgomw")
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(57, -3)
 
-[node name="trail" type="Line2D" parent="."]
-width = 20.0
-width_curve = SubResource("Curve_04v0c")
-gradient = SubResource("Gradient_jgomw")
-script = ExtResource("3_f8mxx")
-MAX_LENGTH = 30
+[node name="fabababa" parent="." instance=ExtResource("4_04v0c")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fabababa"]
+position = Vector2(37, 0)
+shape = SubResource("CircleShape2D_jgomw")
+
+[node name="charge" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_wxo4u")
+scale = Vector2(0.5, 0.5)
+emitting = false
+amount = 100
+texture = ExtResource("5_jgomw")
+lifetime = 0.6
+one_shot = true
+speed_scale = 3.0
+fixed_fps = 60
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_orrpb")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=69 format=3 uid="uid://du2r85kh88nct"]
+[gd_scene load_steps=70 format=3 uid="uid://du2r85kh88nct"]
 
 [ext_resource type="Script" uid="uid://bm6np26x47d26" path="res://scripts/boss4.gd" id="1_mexv5"]
 [ext_resource type="Texture2D" uid="uid://dri7milfqm7r5" path="res://assets/Flame.png" id="2_1s43r"]
@@ -99,7 +99,7 @@ blend_mode = 1
 offsets = PackedFloat32Array(0, 0.52514, 0.997207, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_d5ncd"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1s43r"]
 gradient = SubResource("Gradient_1nfaw")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f37ic"]
@@ -119,7 +119,7 @@ radial_velocity_max = -613.07
 gravity = Vector3(0, 0, 0)
 scale_min = 0.5
 color = Color(1, 0.966667, 0, 1)
-color_ramp = SubResource("GradientTexture1D_d5ncd")
+color_ramp = SubResource("GradientTexture1D_1s43r")
 
 [sub_resource type="Animation" id="Animation_6wt1p"]
 length = 0.001
@@ -317,7 +317,7 @@ tracks/15/keys = {
 
 [sub_resource type="Animation" id="Animation_ryk2m"]
 resource_name = "bulletspread"
-length = 4.0
+length = 3.2
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -887,7 +887,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_1s43r"]
 resource_name = "triplehomer"
-length = 4.0
+length = 2.5
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -905,7 +905,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_ikaye"]
 resource_name = "triplegrab"
-length = 5.0
+length = 2.9
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -913,11 +913,31 @@ tracks/0/path = NodePath(".")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.0333333),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 3.1),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
 "method": &"triplegrab"
+}, {
+"args": [],
+"method": &"togglemovement"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_1nfaw"]
+resource_name = "teleport"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"teleport"
 }]
 }
 
@@ -935,6 +955,7 @@ _data = {
 &"lightbeam": SubResource("Animation_2ng8k"),
 &"scythemelee": SubResource("Animation_qiwaa"),
 &"scythetoss": SubResource("Animation_vwre8"),
+&"teleport": SubResource("Animation_1nfaw"),
 &"triplegrab": SubResource("Animation_ikaye"),
 &"triplehomer": SubResource("Animation_1s43r")
 }

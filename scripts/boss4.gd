@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var hp : int = 75
+var hp : int = 100
 
 var targetpos : Vector2 = Vector2(1152,648)/2
 
@@ -32,14 +32,16 @@ func _process(delta: float) -> void:
 	if hitstun >= 1:
 		hitstun -= 1
 	if not $AnimationPlayer.is_playing():
-		$AnimationPlayer.play("triplegrab")
-		#if randi_range(1,5) == 1:
-		#	$AnimationPlayer.play("triplehomer")
-		#else:
-		#	if randi_range(1,2) == 1:
-		#		$AnimationPlayer.play("bulletspread")
-		#	else:
-		#		$AnimationPlayer.play("triplehomer")
+		if global.player.hitcombo > 3 and randi_range(1,4) == 1:
+			$AnimationPlayer.play("teleport")
+		else:
+			if randi_range(1,5) == 1:
+				$AnimationPlayer.play("triplegrab")
+			else:
+				if randi_range(1,2) == 1:
+					$AnimationPlayer.play("bulletspread")
+				else:
+					$AnimationPlayer.play("triplehomer")
 	
 	if not nomove:
 		$pivot.look_at(targetpos)
@@ -191,7 +193,7 @@ func bulletspread():
 	var tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.tween_property(self, "global_position:y", randf_range(116.0, 158.0), 0.8)
 	await tween.finished
-	for b in range(randi_range(1, 3)):
+	for b in range(randi_range(2, 4)):
 		var bigbullet = load("res://scenes/angelbulletthingy.tscn").instantiate()
 		get_parent().add_child(bigbullet)
 		bigbullet.position = position
@@ -202,6 +204,7 @@ func bulletspread():
 			var minibullet = preload("res://scenes/angelbulletthingy.tscn").instantiate()
 			minibullet.time = 10.0
 			get_parent().add_child(minibullet)
+			minibullet.mini = true
 			minibullet.position = bigbullet.position
 			minibullet.rotation_degrees = (bigbullet.rotation_degrees - (360.0 / 6.0)) + i * (120.0/6.0)
 			minibullet.speed = 450.0
@@ -215,8 +218,27 @@ func triplehomer():
 		homing.rotation_degrees = (i + 1) * (120 / 3.0)
 
 func triplegrab():
+	var hands = []
 	for i in range(3):
 		var pull = load("res://scenes/pullinghand.tscn").instantiate()
 		get_parent().add_child(pull)
 		pull.position = position
-		pull.rotation_degrees = (i + 1) * (120 / 3.0)
+		pull.rotation_degrees = (i + 1) * (120 / 3.0) + rad_to_deg(global_position.direction_to(global.playerpos).angle()) - 80.0
+		pull.boss = self
+		hands.append(pull)
+		pull.charge.emitting = true
+		await get_tree().create_timer(0.2).timeout
+		pull.fade_in()
+	await get_tree().create_timer(0.4).timeout
+	for pull in hands:
+		pull.stay = false
+
+func teleport():
+	await fade_tween(true)
+	global_position = Vector2(randf_range(10.0, 1142.0), randf_range(10.0, 600.0))
+	await fade_tween(false)
+	
+func fade_tween(out : bool):
+	var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "modulate:a", 0.0 if out else 1.0, 0.4)
+	await tween.finished

@@ -71,7 +71,7 @@ shader_parameter/position_impact = 0.73
 shader_parameter/color_gardient = SubResource("GradientTexture1D_iabbl")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kwcxs"]
-size = Vector2(1186, 20)
+size = Vector2(1186, 171)
 
 [sub_resource type="Environment" id="Environment_71uog"]
 background_mode = 3
@@ -164,20 +164,20 @@ position = Vector2(479, 428)
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(583, 0)
+position = Vector2(583, -65)
 shape = SubResource("RectangleShape2D_kwcxs")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(583, 626)
+position = Vector2(583, 701)
 shape = SubResource("RectangleShape2D_kwcxs")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(-2, 284)
+position = Vector2(-78, 283)
 rotation = 1.5708
 shape = SubResource("RectangleShape2D_kwcxs")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(1153, 284)
+position = Vector2(1220, 284)
 rotation = 1.5708
 shape = SubResource("RectangleShape2D_kwcxs")
 

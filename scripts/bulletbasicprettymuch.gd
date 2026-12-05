@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var speed : float = 350.0
 var time : float = 0.4
+var mini = false
 
 func _ready() -> void:
 	await get_tree().create_timer(time).timeout
@@ -12,3 +13,8 @@ func _process(delta: float) -> void:
 
 func reflect():
 	rotation += PI
+
+
+func _on_fabababa_body_entered(body: Node2D) -> void:
+	if mini:
+		queue_free()
