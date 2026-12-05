@@ -102,9 +102,9 @@ texture = ExtResource("1_d1od2")
 z_index = 2
 material = SubResource("ShaderMaterial_7wvbm")
 offset_left = 53.0
-offset_top = -180.0
+offset_top = -271.0
 offset_right = 637.0
-offset_bottom = 404.0
+offset_bottom = 313.0
 rotation = 0.206124
 
 [node name="ColorRect3" type="ColorRect" parent="Node2D"]
@@ -120,9 +120,9 @@ rotation = 0.523598
 z_index = 2
 material = SubResource("ShaderMaterial_7wvbm")
 offset_left = 946.0
-offset_top = -177.0
+offset_top = -226.0
 offset_right = 1530.0
-offset_bottom = 407.0
+offset_bottom = 358.0
 rotation = -0.34616
 scale = Vector2(-1, 1)
 

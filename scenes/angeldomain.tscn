@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://cmktwqp3yihu2"]
+[gd_scene load_steps=27 format=3 uid="uid://cmktwqp3yihu2"]
 
 [ext_resource type="Texture2D" uid="uid://ctjr431vmhowy" path="res://assets/fabababa.png" id="1_y3qvj"]
 [ext_resource type="Shader" uid="uid://p7bfa3ndba30" path="res://shaders/clouds.gdshader" id="2_uhof8"]
@@ -7,6 +7,16 @@
 [ext_resource type="Texture2D" uid="uid://n0trtnv5w672" path="res://assets/grounds.png" id="3_y3qvj"]
 [ext_resource type="PackedScene" uid="uid://cmagugo1dt6ek" path="res://scenes/player.tscn" id="4_l1gwe"]
 [ext_resource type="PackedScene" uid="uid://du2r85kh88nct" path="res://scenes/boss4.tscn" id="5_logje"]
+
+[sub_resource type="Gradient" id="Gradient_y3qvj"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l1gwe"]
+gradient = SubResource("Gradient_y3qvj")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9, 0.2)
+metadata/_snap_enabled = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r3oqb"]
 shader = ExtResource("2_y3qvj")
@@ -105,6 +115,8 @@ glow_blend_mode = 1
 [node name="bg" type="Node2D" parent="."]
 
 [node name="ColorRect4" type="ColorRect" parent="bg"]
+offset_left = -245.0
+offset_top = -103.0
 offset_right = 1215.0
 offset_bottom = 721.0
 color = Color(0, 0, 0, 1)
@@ -115,6 +127,9 @@ texture_filter = 1
 position = Vector2(607.75, 521)
 scale = Vector2(10, 10)
 texture = ExtResource("1_y3qvj")
+
+[node name="PointLight2D" type="PointLight2D" parent="bg"]
+texture = SubResource("GradientTexture2D_l1gwe")
 
 [node name="ColorRect3" type="ColorRect" parent="bg"]
 material = SubResource("ShaderMaterial_r3oqb")
@@ -210,7 +225,7 @@ rotation = 1.5708
 shape = SubResource("RectangleShape2D_kwcxs")
 
 [node name="boss4" parent="." instance=ExtResource("5_logje")]
-position = Vector2(553, 116)
+position = Vector2(553, 591)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_71uog")

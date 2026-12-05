@@ -1,11 +1,10 @@
-[gd_scene load_steps=70 format=3 uid="uid://du2r85kh88nct"]
+[gd_scene load_steps=69 format=3 uid="uid://du2r85kh88nct"]
 
 [ext_resource type="Script" uid="uid://bm6np26x47d26" path="res://scripts/boss4.gd" id="1_mexv5"]
 [ext_resource type="Texture2D" uid="uid://dri7milfqm7r5" path="res://assets/Flame.png" id="2_1s43r"]
 [ext_resource type="Script" uid="uid://cxsam56lmipfw" path="res://scripts/trail.gd" id="2_fs53q"]
 [ext_resource type="Texture2D" uid="uid://dq4i0us8pxp14" path="res://assets/bosses.png" id="3_1s43r"]
 [ext_resource type="Texture2D" uid="uid://nogbp04us4su" path="res://assets/circle-3.svg" id="4_fs53q"]
-[ext_resource type="Texture2D" uid="uid://d12flwelro1u6" path="res://assets/Flame01.png" id="4_ikaye"]
 [ext_resource type="FontFile" uid="uid://dg5oqr02k0vkp" path="res://assets/PixelMillennium-1oBZ.ttf" id="5_1nfaw"]
 [ext_resource type="Texture2D" uid="uid://cemmq77kht7ya" path="res://assets/sparkle.svg" id="6_f37ic"]
 [ext_resource type="Texture2D" uid="uid://ncdh68now3yt" path="res://assets/impactframes/mortisimpactframes5.svg" id="7_ryk2m"]
@@ -18,8 +17,10 @@
 [ext_resource type="AudioStream" uid="uid://qdsno05webib" path="res://assets/roaring-knight-swoon-deltarune.mp3" id="14_acwbt"]
 [ext_resource type="Texture2D" uid="uid://wvjjy0nf5u5g" path="res://misceffects/burst hit-3.svg" id="15_0jf44"]
 [ext_resource type="AudioStream" uid="uid://hd8oocrb4lbu" path="res://assets/Akame ga Kill Pt. 3.mp3" id="16_4khps"]
-[ext_resource type="AudioStream" uid="uid://bkmqfps17i0us" path="res://assets/hero_super_dash_ready.wav" id="17_1h36d"]
 [ext_resource type="AudioStream" uid="uid://cfr88fps03tjq" path="res://assets/Hypercharge Sound Effect.mp3" id="18_h2k4r"]
+[ext_resource type="AudioStream" uid="uid://q5s5v4y8wtgh" path="res://assets/whoosh.wav" id="19_ikaye"]
+[ext_resource type="Texture2D" uid="uid://cwap13bf5kp4b" path="res://assets/light-2.svg" id="21_1nfaw"]
+[ext_resource type="AudioStream" uid="uid://p6qvdbcd72pg" path="res://assets/start.wav" id="21_ikaye"]
 
 [sub_resource type="Curve" id="Curve_xhjvg"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.994094, 0), 0.0, 0.0, 0, 0]
@@ -57,40 +58,6 @@ gravity = Vector3(0, 0, 0)
 scale_min = 0.3
 scale_max = 0.3
 color = Color(1, 0.982667, 0.74, 1)
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jn0fd"]
-blend_mode = 1
-
-[sub_resource type="Gradient" id="Gradient_ku34v"]
-offsets = PackedFloat32Array(0.00857143, 0.208571, 0.48, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_rghjg"]
-gradient = SubResource("Gradient_ku34v")
-
-[sub_resource type="Curve" id="Curve_x537r"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.724044), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_jn0fd"]
-curve = SubResource("Curve_x537r")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8p348"]
-particle_flag_disable_z = true
-emission_shape = 1
-emission_sphere_radius = 20.39
-angle_min = -720.0
-angle_max = 720.0
-direction = Vector3(0, -1, 0)
-spread = 0.0
-initial_velocity_min = 446.15
-initial_velocity_max = 446.15
-gravity = Vector3(0, 0, 0)
-scale_min = 0.08
-scale_max = 0.08
-scale_curve = SubResource("CurveTexture_jn0fd")
-color = Color(0.75, 0, 1, 1)
-color_ramp = SubResource("GradientTexture1D_rghjg")
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ikaye"]
 blend_mode = 1
@@ -161,7 +128,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("hud/GPUParticles2D:emitting")
+tracks/3/path = NodePath("blud:emitting")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -173,7 +140,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("blud:emitting")
+tracks/4/path = NodePath("roar:emitting")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -185,7 +152,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("roar:emitting")
+tracks/5/path = NodePath("AudioStreamPlayer4:playing")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -197,7 +164,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("AudioStreamPlayer4:playing")
+tracks/6/path = NodePath("AudioStreamPlayer3:playing")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -209,7 +176,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("AudioStreamPlayer3:playing")
+tracks/7/path = NodePath("AudioStreamPlayer2:playing")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -221,43 +188,43 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("AudioStreamPlayer2:playing")
+tracks/8/path = NodePath("hud/ColorRect:color")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("hud/ColorRect:color")
+tracks/9/path = NodePath("hud/impact:visible")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
+"update": 1,
+"values": [false]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("hyperchargeaura:emitting")
+tracks/10/path = NodePath("hud/impact:frame")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [4]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("hud/impact:visible")
+tracks/11/path = NodePath("audiocue1:playing")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -269,19 +236,19 @@ tracks/11/keys = {
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("hud/impact:frame")
+tracks/12/path = NodePath("audiocue2:playing")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [4]
+"values": [false]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("audiocue1:playing")
+tracks/13/path = NodePath("charge:emitting")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
@@ -293,7 +260,7 @@ tracks/13/keys = {
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("audiocue2:playing")
+tracks/14/path = NodePath("AudioStreamPlayer:playing")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
@@ -305,7 +272,7 @@ tracks/14/keys = {
 tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("charge:emitting")
+tracks/15/path = NodePath("spawnpar:emitting")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
@@ -707,22 +674,10 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("hyperchargeaura:emitting")
+tracks/2/path = NodePath("audiocue2:playing")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.0333333, 0.133333, 2.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [false, true, false]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("audiocue2:playing")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -731,6 +686,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_qrnk6"]
 resource_name = "intro"
+length = 2.0
 step = 0.01
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -739,7 +695,7 @@ tracks/0/path = NodePath(".:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.79),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -751,9 +707,12 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"values": []
+"times": PackedFloat32Array(0.74),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"screenshakethingy"
+}]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -770,50 +729,50 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("hud/GPUParticles2D:emitting")
+tracks/3/path = NodePath("hud/impact:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 1,
-"values": []
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("hud/impact:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.0001),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, false]
 }
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("hud/impact:frame")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("hud/impact:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
 "times": PackedFloat32Array(),
 "transitions": PackedFloat32Array(),
 "update": 1,
 "values": []
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AudioStreamPlayer:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.66),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("AudioStreamPlayer4:playing")
+tracks/6/path = NodePath("spawnpar:emitting")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0.03, 0.66, 1.42),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": []
+"values": [false, true, false]
 }
 
 [sub_resource type="Animation" id="Animation_2ng8k"]
@@ -936,6 +895,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("audiocue1:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.166667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_1s43r"]
@@ -1076,6 +1047,27 @@ scale_max = 2.0
 color = Color(1, 0, 0.583333, 1)
 color_ramp = SubResource("GradientTexture1D_3b75m")
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_f37ic"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_ryk2m"]
+offsets = PackedFloat32Array(0, 0.194286, 0.46, 0.997143)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_aeb7s"]
+gradient = SubResource("Gradient_ryk2m")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qri21"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(60, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 8.377
+initial_velocity_min = 1000.0
+initial_velocity_max = 1000.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_aeb7s")
+
 [node name="boss4" type="CharacterBody2D"]
 collision_layer = 4
 script = ExtResource("1_mexv5")
@@ -1159,15 +1151,6 @@ scale = Vector2(0.189, 0.1)
 texture = ExtResource("4_fs53q")
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_1s43r")
-
-[node name="hyperchargeaura" type="GPUParticles2D" parent="."]
-material = SubResource("CanvasItemMaterial_jn0fd")
-position = Vector2(0, 35)
-emitting = false
-amount = 20
-texture = ExtResource("4_ikaye")
-lifetime = 0.4
-process_material = SubResource("ParticleProcessMaterial_8p348")
 
 [node name="charge" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_ikaye")
@@ -1305,11 +1288,20 @@ process_material = SubResource("ParticleProcessMaterial_1v2gb")
 stream = ExtResource("16_4khps")
 
 [node name="audiocue1" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("17_1h36d")
+stream = ExtResource("19_ikaye")
 
 [node name="audiocue2" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("18_h2k4r")
 volume_db = 20.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_ikaye")
+
+[node name="spawnpar" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_f37ic")
+emitting = false
+texture = ExtResource("21_1nfaw")
+process_material = SubResource("ParticleProcessMaterial_qri21")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

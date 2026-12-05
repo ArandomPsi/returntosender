@@ -1,9 +1,10 @@
-[gd_scene load_steps=15 format=3 uid="uid://blynojd3tyl7r"]
+[gd_scene load_steps=20 format=3 uid="uid://blynojd3tyl7r"]
 
 [ext_resource type="Script" uid="uid://dt7a6u7vb7lc1" path="res://scripts/pullinghand.gd" id="1_ffvx3"]
 [ext_resource type="Texture2D" uid="uid://dq4i0us8pxp14" path="res://assets/bosses.png" id="2_f8mxx"]
 [ext_resource type="Shader" uid="uid://ceb6ebhgjrgn3" path="res://shaders/squiggle.gdshader" id="2_jgomw"]
 [ext_resource type="PackedScene" uid="uid://bdviunspcrpsd" path="res://scenes/fabababa.tscn" id="4_04v0c"]
+[ext_resource type="Texture2D" uid="uid://dt7sxtvsvh157" path="res://assets/spark-3.svg" id="5_jgomw"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_wxo4u"]
 metadata/_preview_in_3d_space_ = true
@@ -53,6 +54,29 @@ scale_max = 20.0
 color = Color(0.956863, 0.933333, 0.490196, 1)
 color_ramp = SubResource("GradientTexture1D_d5ncd")
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jgomw"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_wxo4u"]
+offsets = PackedFloat32Array(0, 0.291429, 0.585714, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2j2no"]
+gradient = SubResource("Gradient_wxo4u")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d51ro"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 20, 1)
+spread = 0.0
+initial_velocity_min = -10.0
+initial_velocity_max = -10.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.2
+scale_max = 0.2
+color = Color(1, 1, 1, 0.207843)
+color_ramp = SubResource("GradientTexture1D_2j2no")
+
 [node name="pullinghand" type="CharacterBody2D"]
 collision_layer = 8
 collision_mask = 0
@@ -97,5 +121,13 @@ explosiveness = 1.0
 fixed_fps = 60
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_orrpb")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_jgomw")
+amount = 10
+texture = ExtResource("5_jgomw")
+lifetime = 0.3
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_d51ro")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var speed : float = 350.0
+var speed : float = 600.0
 var time : float = 0.4
 var mini = false
 
@@ -20,3 +20,7 @@ func reflect():
 func _on_fabababa_body_entered(body: Node2D) -> void:
 	if mini:
 		queue_free()
+
+
+func _on_timer_timeout() -> void:
+	queue_free()
