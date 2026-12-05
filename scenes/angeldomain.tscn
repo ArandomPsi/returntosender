@@ -8,16 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://cmagugo1dt6ek" path="res://scenes/player.tscn" id="4_l1gwe"]
 [ext_resource type="PackedScene" uid="uid://du2r85kh88nct" path="res://scenes/boss4.tscn" id="5_logje"]
 
-[sub_resource type="Gradient" id="Gradient_y3qvj"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_l1gwe"]
-gradient = SubResource("Gradient_y3qvj")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.9, 0.2)
-metadata/_snap_enabled = true
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r3oqb"]
 shader = ExtResource("2_y3qvj")
 shader_parameter/g_random_seed = 0.0
@@ -32,6 +22,17 @@ shader_parameter/g_color_b = Color(0.52, 0.704, 1, 1)
 shader_parameter/g_rot_global_speed = 1.0
 shader_parameter/g_rot_min_speed = 0.0
 shader_parameter/g_rot_max_speed = 0.0
+
+[sub_resource type="Gradient" id="Gradient_y3qvj"]
+offsets = PackedFloat32Array(0, 0.997717)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l1gwe"]
+gradient = SubResource("Gradient_y3qvj")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9, 0.2)
+metadata/_snap_enabled = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_y3qvj"]
 frequency = 0.0138
@@ -121,6 +122,11 @@ offset_right = 1215.0
 offset_bottom = 721.0
 color = Color(0, 0, 0, 1)
 
+[node name="ColorRect3" type="ColorRect" parent="bg"]
+material = SubResource("ShaderMaterial_r3oqb")
+offset_right = 1179.0
+offset_bottom = 650.0
+
 [node name="Sprite2D" type="Sprite2D" parent="bg"]
 modulate = Color(0.29219, 0.29219, 0.29219, 1)
 texture_filter = 1
@@ -129,25 +135,17 @@ scale = Vector2(10, 10)
 texture = ExtResource("1_y3qvj")
 
 [node name="PointLight2D" type="PointLight2D" parent="bg"]
+position = Vector2(587, 440)
+scale = Vector2(17.2813, 9.55469)
+energy = 0.5
 texture = SubResource("GradientTexture2D_l1gwe")
 
-[node name="ColorRect3" type="ColorRect" parent="bg"]
-material = SubResource("ShaderMaterial_r3oqb")
-offset_right = 1179.0
-offset_bottom = 650.0
-
 [node name="ColorRect2" type="ColorRect" parent="bg"]
+z_index = 5
 material = SubResource("ShaderMaterial_g1hup")
 offset_left = -325.0
 offset_top = -60.0
 offset_right = 1464.0
-offset_bottom = 698.0
-
-[node name="ColorRect" type="ColorRect" parent="bg"]
-material = SubResource("ShaderMaterial_clio4")
-offset_left = -71.0
-offset_top = -60.0
-offset_right = 1210.0
 offset_bottom = 698.0
 
 [node name="ground" type="Node2D" parent="bg"]
@@ -191,6 +189,14 @@ scale = Vector2(5, 5)
 texture = ExtResource("3_y3qvj")
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 48)
+
+[node name="ColorRect" type="ColorRect" parent="bg"]
+z_index = 5
+material = SubResource("ShaderMaterial_clio4")
+offset_left = -71.0
+offset_top = -60.0
+offset_right = 1210.0
+offset_bottom = 698.0
 
 [node name="Sprite2D3" type="Sprite2D" parent="bg"]
 texture_filter = 1

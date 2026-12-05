@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bn04b3p7la7mi"
+path="res://.godot/imported/Untitled song.mp3-f0b2a83550aa5c40cb0b283855b32001.mp3str"
+
+[deps]
+
+source_file="res://assets/impactframes/Untitled song.mp3"
+dest_files=["res://.godot/imported/Untitled song.mp3-f0b2a83550aa5c40cb0b283855b32001.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

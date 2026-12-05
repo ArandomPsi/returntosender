@@ -25,6 +25,8 @@ var iframes : int = 0
 
 var flash : float = 0
 
+var parryflash : float = 0
+
 func _ready() -> void:
 	hp = 5
 	global.player = self
@@ -41,6 +43,7 @@ func _process(delta: float) -> void:
 	$hud/hp.value = hp
 	
 	flash = lerpf(flash,0.0,0.2)
+	parryflash = lerpf(parryflash,0.0,0.05)
 	camerashake -= 1
 	iframes -= 1
 	camerashake = clamp(camerashake,0,20)
@@ -97,6 +100,8 @@ func updatepos(delta):
 func updatevisuals():
 	normalanimations()
 	$Camera2D.offset = Vector2(randf_range(-1,1),randf_range(-1,1)) * camerashake/1
+	$flip/wing1.modulate.a = parryflash
+	$flip/wing2.modulate.a = parryflash
 
 func normalanimations():
 	if movedir > 0:
@@ -190,7 +195,7 @@ func takedamage():
 			d.position = position
 			d.modulate = Color(5,5,5)
 		else:
-			
+			parryflash = 1.0
 			spawncircles()
 			flash = 0.05
 			
