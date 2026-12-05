@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bsjpv32hq3j4b" path="res://assets/babafaba.png" id="1_8ho6b"]
 [ext_resource type="PackedScene" uid="uid://cmagugo1dt6ek" path="res://scenes/player.tscn" id="1_c13y7"]
-[ext_resource type="Script" path="res://scripts/tutorial.gd" id="1_ckvwl"]
+[ext_resource type="Script" uid="uid://bmcmtx05mmvks" path="res://scripts/tutorial.gd" id="1_ckvwl"]
 [ext_resource type="Texture2D" uid="uid://dkv7oh64jvdsb" path="res://assets/divinebg.svg" id="1_cq4me"]
 [ext_resource type="Shader" uid="uid://p7bfa3ndba30" path="res://shaders/clouds.gdshader" id="2_6yjpi"]
 [ext_resource type="Texture2D" uid="uid://dy1o52mlfxpxk" path="res://assets/babafabafa.png" id="2_ph3nu"]
