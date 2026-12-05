@@ -229,3 +229,8 @@ func hub():
 
 func shakea():
 	camerashake += 20
+
+func gopull(pos, delta):
+	$pivot.look_at(pos)
+	velocity = $pivot.transform.x * 50000.0 * delta
+	move_and_slide()

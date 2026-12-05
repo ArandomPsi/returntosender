@@ -1,0 +1,126 @@
+[gd_scene load_steps=12 format=3 uid="uid://73sh7fwshk4f"]
+
+[ext_resource type="Script" uid="uid://be3aea0m0gv0g" path="res://practice.gd" id="1_l7rx4"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_egmdp"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_16peu"]
+offsets = PackedFloat32Array(0.603139, 0.719731)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_iipfh"]
+gradient = SubResource("Gradient_16peu")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_202cy"]
+offsets = PackedFloat32Array(0, 0.223464, 0.793296, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rylkh"]
+gradient = SubResource("Gradient_202cy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u70df"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 230.79
+emission_ring_inner_radius = 242.55
+emission_ring_cone_angle = 90.0
+orbit_velocity_min = -0.864
+orbit_velocity_max = -0.864
+radial_velocity_min = -341.7
+radial_velocity_max = -341.7
+scale_min = 0.3
+scale_max = 0.7
+color = Color(1, 1, 0.447059, 0.596078)
+color_ramp = SubResource("GradientTexture1D_rylkh")
+
+[sub_resource type="Curve" id="Curve_tngq3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.38937), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_hh0up"]
+curve = SubResource("Curve_tngq3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hs4kj"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 175.88
+initial_velocity_max = 467.34
+orbit_velocity_min = 0.362
+orbit_velocity_max = 0.362
+radial_velocity_min = 30.15
+radial_velocity_max = 30.15
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_hh0up")
+color = Color(1, 1, 0.278431, 0.639216)
+color_ramp = SubResource("GradientTexture1D_rylkh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1336k"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 341.42
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, -1, 0)
+spread = 90.0
+initial_velocity_min = 25.13
+initial_velocity_max = 105.53
+gravity = Vector3(0, 0, 0)
+scale_min = 0.2
+scale_max = 0.4
+scale_curve = SubResource("CurveTexture_hh0up")
+color = Color(0.305882, 0.301961, 0, 1)
+color_ramp = SubResource("GradientTexture1D_rylkh")
+turbulence_enabled = true
+turbulence_noise_strength = 20.0
+turbulence_noise_speed_random = 4.0
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.038
+turbulence_initial_displacement_min = -13.3
+turbulence_initial_displacement_max = 12.3
+
+[node name="practice" type="Node2D"]
+position = Vector2(477, 248)
+script = ExtResource("1_l7rx4")
+
+[node name="1" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_egmdp")
+emitting = false
+amount = 60
+texture = SubResource("GradientTexture2D_iipfh")
+lifetime = 0.65
+one_shot = true
+speed_scale = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_u70df")
+
+[node name="2" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_egmdp")
+emitting = false
+amount = 35
+texture = SubResource("GradientTexture2D_iipfh")
+lifetime = 0.65
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_hs4kj")
+
+[node name="3" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_egmdp")
+emitting = false
+amount = 100
+texture = SubResource("GradientTexture2D_iipfh")
+lifetime = 5.0
+speed_scale = 2.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_1336k")

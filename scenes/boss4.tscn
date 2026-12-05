@@ -885,9 +885,8 @@ tracks/0/keys = {
 }]
 }
 
-[sub_resource type="Animation" id="Animation_1s43r"]
-resource_name = "triplehomer"
-length = 2.5
+[sub_resource type="Animation" id="Animation_1nfaw"]
+resource_name = "teleport"
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -899,7 +898,7 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
-"method": &"triplehomer"
+"method": &"teleport"
 }]
 }
 
@@ -924,8 +923,9 @@ tracks/0/keys = {
 }]
 }
 
-[sub_resource type="Animation" id="Animation_1nfaw"]
-resource_name = "teleport"
+[sub_resource type="Animation" id="Animation_1s43r"]
+resource_name = "triplehomer"
+length = 2.5
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -937,7 +937,7 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
-"method": &"teleport"
+"method": &"triplehomer"
 }]
 }
 

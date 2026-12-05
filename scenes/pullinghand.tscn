@@ -1,18 +1,33 @@
-[gd_scene load_steps=12 format=3 uid="uid://blynojd3tyl7r"]
+[gd_scene load_steps=16 format=3 uid="uid://blynojd3tyl7r"]
 
 [ext_resource type="Script" uid="uid://dt7a6u7vb7lc1" path="res://scripts/pullinghand.gd" id="1_ffvx3"]
 [ext_resource type="Texture2D" uid="uid://dq4i0us8pxp14" path="res://assets/bosses.png" id="2_f8mxx"]
+[ext_resource type="Shader" uid="uid://ceb6ebhgjrgn3" path="res://shaders/squiggle.gdshader" id="2_jgomw"]
 [ext_resource type="PackedScene" uid="uid://bdviunspcrpsd" path="res://scenes/fabababa.tscn" id="4_04v0c"]
 [ext_resource type="Texture2D" uid="uid://dri7milfqm7r5" path="res://assets/Flame.png" id="5_jgomw"]
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wxo4u"]
+metadata/_preview_in_3d_space_ = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2j2no"]
+seamless = true
+noise = SubResource("FastNoiseLite_wxo4u")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_orrpb"]
+shader = ExtResource("2_jgomw")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.13
+shader_parameter/fps = 12.0
+shader_parameter/noise = SubResource("NoiseTexture2D_2j2no")
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_04v0c"]
-radius = 38.3275
+radius = 23.2648
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jgomw"]
-size = Vector2(143, 28)
+size = Vector2(126, 67)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jgomw"]
-radius = 38.0526
+radius = 24.4182
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wxo4u"]
 blend_mode = 1
@@ -41,7 +56,7 @@ radial_velocity_max = -613.07
 gravity = Vector3(0, 0, 0)
 scale_min = 0.5
 scale_max = 0.8
-color = Color(0.0156863, 0.52549, 0.317647, 1)
+color = Color(0.956863, 0.933333, 0.490196, 1)
 color_ramp = SubResource("GradientTexture1D_d5ncd")
 
 [node name="pullinghand" type="CharacterBody2D"]
@@ -50,33 +65,32 @@ collision_mask = 0
 script = ExtResource("1_ffvx3")
 
 [node name="sprite" type="Sprite2D" parent="."]
-modulate = Color(1, 1, 1, 0)
 texture_filter = 1
-rotation = 1.5708
-scale = Vector2(10, 10)
+material = SubResource("ShaderMaterial_orrpb")
+scale = Vector2(10, 7.5)
 texture = ExtResource("2_f8mxx")
 region_enabled = true
-region_rect = Rect2(77, 131, 11, 17)
+region_rect = Rect2(141, 45, 9, 5)
 
 [node name="Area2D" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(38, 0)
+position = Vector2(21.5, -2)
 shape = SubResource("CircleShape2D_04v0c")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-12.5, -19)
+position = Vector2(8, 0.5)
 shape = SubResource("RectangleShape2D_jgomw")
 
 [node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2(57, -3)
+position = Vector2(26, -1)
 
 [node name="fabababa" parent="." instance=ExtResource("4_04v0c")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="fabababa"]
-position = Vector2(37, 0)
+position = Vector2(19.5, 0.5)
 shape = SubResource("CircleShape2D_jgomw")
 
 [node name="charge" type="GPUParticles2D" parent="."]

@@ -5,6 +5,8 @@ var time : float = 0.4
 var mini = false
 
 func _ready() -> void:
+	if mini:
+		$sprite.region_rect = Rect2(108.0, 46.0, 6.0, 3.0)
 	await get_tree().create_timer(time).timeout
 	queue_free()
 
